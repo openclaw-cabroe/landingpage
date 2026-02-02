@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moderne Landingpage Vorlage</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+                    colors: {
+                        background: 'oklch(0.13 0 0)',
+                        foreground: 'oklch(0.98 0 0)',
+                        primary: {
+                            DEFAULT: 'oklch(0.55 0.2 250)',
+                            foreground: 'oklch(0.98 0 0)'
+                        },
+                        secondary: 'oklch(0.22 0.01 250)',
+                        muted: 'oklch(0.25 0.01 250)',
+                        'muted-foreground': 'oklch(0.7 0.01 250)',
+                        border: 'oklch(0.35 0.01 250)',
+                        accent: 'oklch(0.65 0.2 280)'
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.6s ease-out forwards',
+                        'slide-up': 'slideUp 0.5s ease-out forwards',
+                        'slide-in-left': 'slideInLeft 0.5s ease-out forwards',
+                        'pulse-slow': 'pulse 3s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        slideUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        slideInLeft: {
+                            '0%': { opacity: '0', transform: 'translateX(-30px)' },
+                            '100%': { opacity: '1', transform: 'translateX(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: oklch(0.13 0 0);
+            color: oklch(0.98 0 0);
+        }
+        .glass {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .glow {
+            position: relative;
+        }
+        .glow::before {
+            content: '';
+            position: absolute;
+            inset: -1px;
+            background: linear-gradient(45deg, oklch(0.55 0.2 250), oklch(0.65 0.2 280), oklch(0.55 0.2 250));
+            border-radius: inherit;
+            z-index: -1;
+            opacity: 0.5;
+            filter: blur(20px);
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, oklch(0.98 0 0) 0%, oklch(0.55 0.2 250) 50%, oklch(0.65 0.2 280) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased">
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 glass">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center gap-2">
+                    <div class="w-8 h-8 rounded-lg bg-primary flex items-center justify-center">
+                        <i data-lucide="zap" class="w-5 h-5 text-primary-foreground"></i>
+                    </div>
+                    <span class="font-semibold text-lg">Brand</span>
+                </div>
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="#features" class="text-sm text-muted-foreground hover:text-foreground transition-colors">Features</a>
+                    <a href="#about" class="text-sm text-muted-foreground hover:text-foreground transition-colors">Über uns</a>
+                    <a href="#pricing" class="text-sm text-muted-foreground hover:text-foreground transition-colors">Preise</a>
+                    <a href="#contact" class="text-sm text-muted-foreground hover:text-foreground transition-colors">Kontakt</a>
+                </div>
+                <button class="hidden md:block px-4 py-2 text-sm font-medium rounded-lg bg-primary hover:bg-primary/90 transition-colors">
+                    Loslegen
+                </button>
+                <button class="md:hidden p-2 hover:bg-secondary rounded-lg transition-colors">
+                    <i data-lucide="menu" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-32 pb-20 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto text-center">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full glass text-sm mb-8 animate-fade-in">
+                <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
+                <span class="text-muted-foreground">Neu: Version 2.0 ist da</span>
+            </div>
+            <h1 class="text-4xl sm:text-5xl lg:text-7xl font-bold mb-6 animate-slide-up" style="animation-delay: 0.1s;">
+                Deine Vision.<br>
+                <span class="gradient-text">Unsere Lösung.</span>
+            </h1>
+            <p class="text-lg sm:text-xl text-muted-foreground max-w-2xl mx-auto mb-10 animate-slide-up" style="animation-delay: 0.2s;">
+                Eine moderne Landingpage-Vorlage, die begeistert. Optimiert für Conversion, responsive und sofort einsatzbereit.
+            </p>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 animate-slide-up" style="animation-delay: 0.3s;">
+                <button class="w-full sm:w-auto px-8 py-3.5 rounded-lg bg-primary hover:bg-primary/90 transition-all hover:scale-105 font-medium">
+                    Kostenlos starten
+                </button>
+                <button class="w-full sm:w-auto px-8 py-3.5 rounded-lg glass hover:bg-secondary transition-all font-medium flex items-center justify-center gap-2">
+                    <i data-lucide="play" class="w-4 h-4"></i>
+                    Demo ansehen
+                </button>
+            </div>
+            <div class="mt-16 grid grid-cols-3 gap-8 max-w-lg mx-auto animate-fade-in" style="animation-delay: 0.5s;">
+                <div class="text-center">
+                    <div class="text-2xl font-bold">10K+</div>
+                    <div class="text-sm text-muted-foreground">Nutzer</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-2xl font-bold">99.9%</div>
+                    <div class="text-sm text-muted-foreground">Uptime</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-2xl font-bold">24/7</div>
+                    <div class="text-sm text-muted-foreground">Support</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-20 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl sm:text-4xl font-bold mb-4">Alles, was du brauchst</h2>
+                <p class="text-muted-foreground max-w-xl mx-auto">Leistungsstarke Features für dein nächstes Projekt</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="glass rounded-2xl p-6 hover:bg-secondary/50 transition-all duration-300 group">
+                    <div class="w-12 h-12 rounded-xl bg-primary/20 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                        <i data-lucide="zap" class="w-6 h-6 text-primary"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Blitzschnell</h3>
+                    <p class="text-muted-foreground">Optimierte Performance für beste User Experience und SEO-Rankings.</p>
+                </div>
+                <div class="glass rounded-2xl p-6 hover:bg-secondary/50 transition-all duration-300 group">
+                    <div class="w-12 h-12 rounded-xl bg-accent/20 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                        <i data-lucide="shield" class="w-6 h-6 text-accent"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Sicher</h3>
+                    <p class="text-muted-foreground">Modernste Sicherheitsstandards schützen deine Daten.</p>
+                </div>
+                <div class="glass rounded-2xl p-6 hover:bg-secondary/50 transition-all duration-300 group">
+                    <div class="w-12 h-12 rounded-xl bg-green-500/20 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                        <i data-lucide="smartphone" class="w-6 h-6 text-green-500"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Responsive</h3>
+                    <p class="text-muted-foreground">Perfekte Darstellung auf allen Geräten – Mobile First.</p>
+                </div>
+                <div class="glass rounded-2xl p-6 hover:bg-secondary/50 transition-all duration-300 group">
+                    <div class="w-12 h-12 rounded-xl bg-yellow-500/20 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                        <i data-lucide="palette" class="w-6 h-6 text-yellow-500"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Design</h3>
+                    <p class="text-muted-foreground">Modernste UI-Standards mit Glassmorphism & Glow-Effekten.</p>
+                </div>
+                <div class="glass rounded-2xl p-6 hover:bg-secondary/50 transition-all duration-300 group">
+                    <div class="w-12 h-12 rounded-xl bg-purple-500/20 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                        <i data-lucide="code" class="w-6 h-6 text-purple-500"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Clean Code</h3>
+                    <p class="text-muted-foreground">Modularer, wartbarer Code nach Best Practices.</p>
+                </div>
+                <div class="glass rounded-2xl p-6 hover:bg-secondary/50 transition-all duration-300 group">
+                    <div class="w-12 h-12 rounded-xl bg-orange-500/20 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                        <i data-lucide="rocket" class="w-6 h-6 text-orange-500"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Ready to Deploy</h3>
+                    <p class="text-muted-foreground">Sofort deploybar auf Netlify, Vercel & Co.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-4xl mx-auto">
+            <div class="glass rounded-3xl p-8 sm:p-12 text-center relative overflow-hidden">
+                <div class="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-accent/10 pointer-events-none"></div>
+                <h2 class="text-3xl sm:text-4xl font-bold mb-4 relative">Bereit durchzustarten?</h2>
+                <p class="text-muted-foreground mb-8 max-w-lg mx-auto relative">Verbessere deine Online-Präsenz noch heute. Probiere es kostenlos aus.</p>
+                <button class="relative px-8 py-3.5 rounded-lg bg-primary hover:bg-primary/90 transition-all hover:scale-105 font-medium glow">
+                    Jetzt kostenlos testen
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-border py-12 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <div class="flex items-center gap-2 mb-4">
+                        <div class="w-8 h-8 rounded-lg bg-primary flex items-center justify-center">
+                            <i data-lucide="zap" class="w-5 h-5 text-primary-foreground"></i>
+                        </div>
+                        <span class="font-semibold text-lg">Brand</span>
+                    </div>
+                    <p class="text-sm text-muted-foreground">Moderne Lösungen für dein Business.</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Produkt</h4>
+                    <ul class="space-y-2 text-sm text-muted-foreground">
+                        <li><a href="#" class="hover:text-foreground transition-colors">Features</a></li>
+                        <li><a href="#" class="hover:text-foreground transition-colors">Preise</a></li>
+                        <li><a href="#" class="hover:text-foreground transition-colors">Demo</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Unternehmen</h4>
+                    <ul class="space-y-2 text-sm text-muted-foreground">
+                        <li><a href="#" class="hover:text-foreground transition-colors">Über uns</a></li>
+                        <li><a href="#" class="hover:text-foreground transition-colors">Blog</a></li>
+                        <li><a href="#" class="hover:text-foreground transition-colors">Karriere</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Rechtliches</h4>
+                    <ul class="space-y-2 text-sm text-muted-foreground">
+                        <li><a href="#" class="hover:text-foreground transition-colors">Impressum</a></li>
+                        <li><a href="#" class="hover:text-foreground transition-colors">Datenschutz</a></li>
+                        <li><a href="#" class="hover:text-foreground transition-colors">AGB</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="pt-8 border-t border-border flex flex-col sm:flex-row items-center justify-between gap-4">
+                <p class="text-sm text-muted-foreground">© 2026 Brand. Alle Rechte vorbehalten.</p>
+                <div class="flex items-center gap-4">
+                    <a href="#" class="text-muted-foreground hover:text-foreground transition-colors">
+                        <i data-lucide="twitter" class="w-5 h-5"></i>
+                    </a>
+                    <a href="#" class="text-muted-foreground hover:text-foreground transition-colors">
+                        <i data-lucide="github" class="w-5 h-5"></i>
+                    </a>
+                    <a href="#" class="text-muted-foreground hover:text-foreground transition-colors">
+                        <i data-lucide="linkedin" class="w-5 h-5"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize icons
+        lucide.createIcons();
+    </script>
+</body>
+</html>
